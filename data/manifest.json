@@ -1,0 +1,318 @@
+{
+  "headers": [ "osis_id", "book_name", "book_short_code", "book_order", "chapter_number", "verse_number", "verse_text" ],
+  "editions": [
+    {
+      "code": "nta",
+      "name": "New Testament Apocrypha",
+      "language": { "code": "en", "name": "English" },
+      "file": "nta.tsv",
+      "rows": 5576,
+      "notes": "Other Gospels texts: editorial brackets and page markers removed as the site displays them; site chapter and verse numbering kept unless noted. M. R. James and Ante-Nicene Fathers texts: editor's notes and textual apparatus (alternative renderings, manuscript variants) removed; source section numbers kept as chapters and each sentence made a verse unless noted.",
+      "sources": [
+        {
+          "books": [ "InfJas" ],
+          "title": "The Infancy Gospel of James",
+          "translator": "Mark M. Mattison (edited by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/infancy-james/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Mattison, Mark. The Infancy Gospel of James. Translated by Mark Mattison, edited by Rachel Bousfield. Other Gospels. https://othergospels.com/infancy-james/",
+          "note": "Committed to the public domain by the translator."
+        },
+        {
+          "books": [ "InfThom" ],
+          "title": "The Infancy Gospel of Thomas",
+          "translator": "Mark M. Mattison (edited by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/infancy-thomas/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Mattison, Mark. The Infancy Gospel of Thomas. Translated by Mark Mattison, edited by Rachel Bousfield. Other Gospels. https://othergospels.com/infancy-thomas/",
+          "note": "Committed to the public domain by the translator."
+        },
+        {
+          "books": [ "GosThom" ],
+          "title": "The Gospel of Thomas",
+          "translator": "Samuel Zinner (edited by Mark Mattison, technical editing by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/thomas/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Gospel of Thomas. Translated by Samuel Zinner, edited by Mark Mattison, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/thomas/",
+          "note": "Sayings 1–114 as verses of chapter 1, matching the standard saying numbers; the site's 16 thematic groupings are not kept. The incipit is part of 1:1. Nag Hammadi Initiative; see https://othergospels.com/about/."
+        },
+        {
+          "books": [ "GosMary" ],
+          "title": "The Gospel of Mary",
+          "translator": "Samuel Zinner (edited by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/mary/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Gospel of Mary. Translated by Samuel Zinner, edited by Rachel Bousfield. Other Gospels. https://othergospels.com/mary/",
+          "note": "Berlin Codex column; the Greek fragments (P. Oxy. 3525, P. Ryl. 463) shown in parallel on the site are not included. Nag Hammadi Initiative."
+        },
+        {
+          "books": [ "GosPhil" ],
+          "title": "The Gospel of Philip",
+          "translator": "Samuel Zinner (edited by Mark Mattison and Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/philip/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Gospel of Philip. Translated by Samuel Zinner, edited by Mark Mattison and Rachel Bousfield. Other Gospels. https://othergospels.com/philip/",
+          "note": "Nag Hammadi Initiative."
+        },
+        {
+          "books": [ "GosTruth" ],
+          "title": "The Gospel of Truth",
+          "translator": "Samuel Zinner (edited by Mark Mattison, technical editing by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/truth/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Gospel of Truth. Translated by Samuel Zinner, edited by Mark Mattison, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/truth/",
+          "note": "Codex I column; the Codex XII fragments are not included. Nag Hammadi Initiative."
+        },
+        {
+          "books": [ "GosJud" ],
+          "title": "The Gospel of Judas",
+          "translator": "Samuel Zinner (edited by Mark Mattison, introduction and technical editing by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/judas/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Gospel of Judas. Translated by Samuel Zinner, edited by Mark Mattison, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/judas/",
+          "note": "From Codex Tchacos (not Nag Hammadi). Nag Hammadi Initiative."
+        },
+        {
+          "books": [ "GosPet" ],
+          "title": "The Gospel of Peter",
+          "translator": "Mark M. Mattison (edited by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/peter/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Mattison, Mark. The Gospel of Peter. Translated by Mark Mattison, edited by Rachel Bousfield. Other Gospels. https://othergospels.com/peter/",
+          "note": "Standard numbering: 14 chapters with verses 1–60 numbered continuously across chapters."
+        },
+        {
+          "books": [ "GosNic" ],
+          "title": "The Gospel of Nicodemus, or Acts of Pilate",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Early Christian Writings (transcription)",
+          "url": "https://www.earlychristianwritings.com/text/gospelnicodemus.html",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/james-1924.txt", "sources/early-christian-writings.txt" ],
+          "note": "Part I (Greek, recension A) as chapters 1–16; Part II, the Descent into Hell (Latin A), as chapters 17–29. James's verse numbers kept; chapters without them split into sentences. Prologue (absent from some manuscripts) and the appended Letter of Pilate omitted."
+        },
+        {
+          "books": [ "ActsPet" ],
+          "title": "The Acts of Peter (Vercelli Acts)",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Early Christian Writings (transcription)",
+          "url": "https://www.earlychristianwritings.com/text/actspeter.html",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/james-1924.txt", "sources/early-christian-writings.txt" ],
+          "note": "Chapters I–XLI of the Vercelli Acts and Martyrdom. The Coptic fragment (Peter's daughter) and the gardener's daughter excerpts are omitted."
+        },
+        {
+          "books": [ "ActsPet12" ],
+          "title": "The Acts of Peter and the Twelve Apostles",
+          "translator": "Samuel Zinner (edited by Mark Mattison, introduction and technical editing by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/acts-peter/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Acts of Peter. Translated by Samuel Zinner, edited by Mark Mattison, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/acts-peter/",
+          "note": "Nag Hammadi Codex VI,1. Nag Hammadi Initiative."
+        },
+        {
+          "books": [ "ActsJohn" ],
+          "title": "The Acts of John",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Early Christian Writings (transcription)",
+          "url": "https://www.earlychristianwritings.com/text/actsjohn.html",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/james-1924.txt", "sources/early-christian-writings.txt" ],
+          "note": "Greek sections 18–115 (Bonnet's numbering; 1–17 are lost), with the partridge story as 56–57. The later Latin chapters (Pseudo-Abdias XIV–XXI), alternative endings and other manuscripts' variants are omitted."
+        },
+        {
+          "books": [ "PaulThec" ],
+          "title": "The Acts of Paul and Thecla (from the Acts of Paul)",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Early Christian Writings (transcription)",
+          "url": "https://www.earlychristianwritings.com/text/actspaul.html",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/james-1924.txt", "sources/early-christian-writings.txt" ],
+          "note": "Sections 1–43."
+        },
+        {
+          "books": [ "ActsThom" ],
+          "title": "The Acts of Thomas",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Early Christian Writings (transcription)",
+          "url": "https://www.earlychristianwritings.com/text/actsthomas.html",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/james-1924.txt", "sources/early-christian-writings.txt" ],
+          "note": "Sections 1–170, including the Hymn of the Pearl (108–113). For the double text of 144–148 the P text is used. F. C. Burkitt's note and act headings are omitted; obvious OCR errors corrected."
+        },
+        {
+          "books": [ "Laod" ],
+          "title": "The Epistle to the Laodiceans",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/laodiceans/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt", "sources/james-1924.txt" ],
+          "attribution": "James, Montague. Epistle to the Laodiceans. Translated by M.R. James, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/laodiceans/"
+        },
+        {
+          "books": [ "3Cor" ],
+          "title": "3 Corinthians",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/3cor/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt", "sources/james-1924.txt" ],
+          "attribution": "James, Montague. 3 Corinthians. Translated by M.R. James, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/3cor/"
+        },
+        {
+          "books": [ "PaulSen" ],
+          "title": "The Correspondence of Paul and Seneca",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Wikisource (transcription)",
+          "url": "https://en.wikisource.org/wiki/The_Apocryphal_New_Testament_(1924)/Epistles/The_correspondence_of_Paul_and_Seneca",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/james-1924.txt" ],
+          "note": "Letters 1–14 as chapters; each greeting is verse 1."
+        },
+        {
+          "books": [ "ApocPet" ],
+          "title": "The Apocalypse of Peter",
+          "translator": "M. R. James, The Apocryphal New Testament (Oxford: Clarendon Press, 1924)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/apeter/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt", "sources/james-1924.txt" ],
+          "attribution": "James, Montague. The Apocalypse of Peter. Translated by M.R. James, edited by Rachel Bousfield. Other Gospels. https://othergospels.com/apeter/",
+          "note": "Ethiopic text as chapters 1–17; the Akhmim, Rainer and Bodleian fragments as chapters 18–20. Two mis-numbered items in the source (14:68, 18:34) are joined to the preceding verse."
+        },
+        {
+          "books": [ "ApocPaul" ],
+          "title": "The Vision of Paul",
+          "translator": "Andrew Rutherfurd, Ante-Nicene Fathers vol. 9, ed. Allan Menzies (1896)",
+          "publisher": "Christian Classics Ethereal Library (transcription)",
+          "url": "https://ccel.org/ccel/s/schaff/anf09/cache/anf09.txt",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/ccel-anf09.txt" ],
+          "note": "Unrevised 1896 text from CCEL's plain-text edition of ANF vol. 9. Chapters 1–51; the opening quotation of 2 Corinthians 12 is part of chapter 1. The 'Here begins' title, footnote markers and the translator's footnotes are omitted."
+        },
+        {
+          "books": [ "ApJon" ],
+          "title": "The Secret Book of John",
+          "translator": "Samuel Zinner (edited by Mark Mattison, technical editing by Rachel Bousfield)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/john/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "attribution": "Zinner, Samuel. The Secret Book of John. Translated by Samuel Zinner, edited by Mark Mattison, technical editing by Rachel Bousfield. Other Gospels. https://othergospels.com/john/",
+          "note": "Codex II & IV column of the synoptic edition (chapter 10 from another column where Codex II is lacunose), with Other Gospels' chapter and verse numbering (marked by the site as still in progress). Nag Hammadi Initiative."
+        },
+        {
+          "books": [ "PistSoph" ],
+          "title": "Pistis Sophia",
+          "translator": "G. R. S. Mead (1921)",
+          "publisher": "Other Gospels",
+          "url": "https://othergospels.com/pistis/",
+          "license": { "code": "public-domain" },
+          "evidence": [ "sources/othergospels.txt" ],
+          "note": "Book I only (chapters 1–62, and the later scribe's note as chapter 63), as published on the site. Verses renumbered sequentially within chapters because the site's numbering has duplicates; editorial notes on psalm numbering omitted."
+        }
+      ]
+    },
+    {
+      "code": "nsp",
+      "name": "Novi srpski prevod",
+      "language": { "code": "sr", "name": "Srpski" },
+      "file": "nsp.tsv",
+      "rows": 31101,
+      "sources": [
+        {
+          "title": "Biblica® Novi srpski prevod, slobodna prava™ (Biblica® Open New Serbian Translation™)",
+          "publisher": "Biblica, Inc.",
+          "url": "https://ebible.org/srponstl/",
+          "license": { "code": "CC-BY-SA-4.0", "file": "licenses/CC-BY-SA-4.0.txt" },
+          "evidence": [ "sources/ebible-srponstl.txt" ],
+          "attribution": "Biblica® Novi srpski prevod, slobodna prava™\nAutorska prava © 2005, 2017 Biblica, Inc.\nBiblica® Open New Serbian Translation™\nCopyright © 2005, 2017 by Biblica, Inc.\n„Biblica“ je zaštićeni znak registrovan od strane Biblica, Inc u Zavodu za patente i žigove Sjedinjenih Američkih Država. Koristi se sa dozvolom.\n“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.\nThe original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+          "note": "Text matches the ebible.org srponstl (Latin script) edition. If modified, the Biblica® trademark must be removed, changes must be stated, and the result shared under CC BY-SA 4.0."
+        }
+      ]
+    },
+    {
+      "code": "kjv",
+      "name": "King James Version",
+      "language": { "code": "en", "name": "English" },
+      "file": "kjv.tsv",
+      "rows": 31102,
+      "sources": [
+        {
+          "title": "King James Version (layeh/kjv data/kjv.tsv)",
+          "url": "https://github.com/layeh/kjv/blob/master/data/kjv.tsv",
+          "license": { "code": "Unlicense", "file": "licenses/Unlicense.txt" },
+          "evidence": [ "sources/layeh-kjv.txt" ],
+          "note": "The KJV text is public domain except in the UK (Crown rights); the source repository is released under the Unlicense."
+        }
+      ]
+    },
+    {
+      "code": "bsb",
+      "name": "Berean Standard Bible",
+      "language": {
+        "code": "en",
+        "name": "English"
+      },
+      "file": "bsb.tsv",
+      "rows": 31086,
+      "sources": [
+        {
+          "title": "Berean Standard Bible (eBible.org engbsb, 2026-10-30)",
+          "publisher": "BSB Publishing, LLC",
+          "url": "https://ebible.org/engbsb/",
+          "license": {
+            "code": "public-domain"
+          },
+          "evidence": [
+            "sources/ebible-engbsb.txt"
+          ],
+          "note": "Converted from eBible's verse-per-line text; book names and short codes follow kjv.tsv. Omits 16 KJV verses absent from the critical text."
+        }
+      ]
+    },
+    {
+      "code": "dk",
+      "name": "Sveto Pismo ili Biblija (Daničić–Karadžić)",
+      "language": {
+        "code": "sr",
+        "name": "Srpski"
+      },
+      "file": "dk.tsv",
+      "rows": 31111,
+      "sources": [
+        {
+          "title": "Sveto Pismo ili Biblija, prevod Vuk Karadžić i Đura Daničić (eBible.org srp1865, 2026-01-03)",
+          "translator": "Vuk Karadžić, Đura Daničić",
+          "url": "https://ebible.org/srp1865/",
+          "license": {
+            "code": "public-domain"
+          },
+          "evidence": [
+            "sources/ebible-srp1865.txt"
+          ],
+          "note": "Latin-script edition of the 1868 Bible (NT 1847). Converted from eBible's verse-per-line text; short codes are eBible's abbreviations without spaces or punctuation. Verse division differs from KJV/NSP in places."
+        }
+      ]
+    }
+  ]
+}

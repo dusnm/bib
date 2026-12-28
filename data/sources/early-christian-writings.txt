@@ -1,0 +1,6 @@
+Source:    Early Christian Writings (https://www.earlychristianwritings.com/)
+Retrieved: 2026-11-13
+
+Used only as a transcription of public-domain translations (M. R. James, 1924; see james-1924.txt).
+The site's footer reads, verbatim: "Early Christian Writings is copyright © Peter Kirby". That notice
+covers the website; the translation texts themselves are public domain.

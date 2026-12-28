@@ -1,0 +1,23 @@
+Source:    https://ebible.org/srp1865/ (Sveto Pismo ili Biblija, Serbian DK Bible, Latin script)
+           https://ebible.org/Scriptures/srp1865_vpl.zip (verse-per-line text, converted to dk.tsv)
+           SHA-256 84ce55c1d0515044a3f0d2b7abaa7f3d95a102daa29b213ac9798c497795548a
+           https://ebible.org/Scriptures/srp1865_usfm.zip (book names and abbreviations)
+           SHA-256 c34794f252f9c32185fd78be1fe44c153a1d2dfb93219598fa70ec14e2a96444
+Licence:   Public domain
+Retrieved: 2026-11-15
+
+copr.htm in srp1865_usfm.zip, quoted verbatim:
+
+Sveto Pismo ili Biblija
+The Holy Bible in Serbian (Latin alphabet), translated by Vuk Karadžić and Đura Daničić
+Public Domain
+Language: srpski jezik (Serbian)
+Translation by: Vuk Karadžić, Đura Daničić
+Vuk Karadžić translated the New Testament of the Bible in Serbian, publishing it in Vienna in 1847. Đura Daničić assisted Karadžić in that work, and later added an Old Testament translation in 1867. The whole Bible was published in 1868. This copy was brought to you by eBible.org.
+2026-01-03
+
+Note (ours): book names are the USFM \toc2 short names; short codes are the
+\toc3 abbreviations with spaces and punctuation removed ("1. Moj" -> "1Moj").
+Book IDs and order were taken from nsp.tsv. Verse division follows the 1868
+text and differs from KJV/NSP in places (e.g. Ezek 20:45-49 is Ezek 21:1-5
+here; Job 38-41, Num, 1 Sam, 1 Kgs, Hab, Acts, 2 Cor and Rev also differ).

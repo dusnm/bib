@@ -1,0 +1,8 @@
+Source:    https://github.com/layeh/kjv (data/kjv.tsv)
+Licence:   Unlicense (full text in ../licenses/Unlicense.txt, downloaded from
+           https://raw.githubusercontent.com/layeh/kjv/master/LICENSE)
+Retrieved: 2026-11-13
+
+Note (ours, not a licence document): the King James Version text is in the public domain in most of
+the world. In the United Kingdom the rights are vested in the Crown and administered under letters
+patent; the Unlicense on the repository cannot change that.

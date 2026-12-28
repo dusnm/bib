@@ -1,0 +1,10 @@
+Source:    Christian Classics Ethereal Library, https://ccel.org/ccel/s/schaff/anf09/cache/anf09.txt
+Work:      Ante-Nicene Fathers vol. 9, ed. Allan Menzies (1896); Vision of Paul tr. Andrew Rutherfurd
+Retrieved: 2026-11-13
+
+Header of the file, quoted verbatim:
+
+Title: ANF09. The Gospel of Peter, The Diatessaron of Tatian, The Apocalypse of Peter, the Vision of Paul, The Apocalypse of the Virgin and Sedrach, The Testament of Abraham, The Acts of Xanthippe and Polyxena, The Narrative of Zosimus, The Apology of Aristides, The Epistles of Clement (complete text), Origen's Commentary on John, Books 1-10, and Commentary on Matthew, Books 1, 2, and 10-14.
+Creator(s):
+Schaff, Philip (1819-1893) (Editor)
+Rights: Public Domain
