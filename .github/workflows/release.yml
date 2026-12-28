@@ -56,7 +56,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: bib-${{ matrix.goos }}-${{ matrix.goarch }}
-          path: dist/*.*
+          # Only the archives: the version's dots make dist/*.* match the
+          # unpacked directories too.
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
 
   release:
     needs: build
