@@ -1,5 +1,8 @@
 # bib
 
+[![License: AGPL-3.0](https://img.shields.io/github/license/dusnm/bib)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/dusnm/bib)](https://github.com/dusnm/bib/releases/latest)
+
 A reader for verse-numbered texts, in the spirit of
 [layeh/kjv](https://github.com/layeh/kjv): look up passages, search them,
 and read several editions side by side, from the command line.
