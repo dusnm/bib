@@ -141,6 +141,20 @@ func TestListings(t *testing.T) {
 	require.True(t, strings.HasPrefix(out, "This is free and unencumbered software"))
 }
 
+func TestVersion(t *testing.T) {
+	var stdout bytes.Buffer
+	status := Run([]string{"-version"}, Env{
+		Stdout:  &stdout,
+		Stderr:  &stdout,
+		Getenv:  func(string) string { return "" },
+		Data:    data.FS,
+		Version: "v1.2.3",
+	})
+
+	require.Equal(t, ExitOK, status)
+	require.Equal(t, "bib v1.2.3\n", stdout.String())
+}
+
 func TestAttachedCounts(t *testing.T) {
 	require.Equal(t,
 		[]string{"-A=3", "-B=10", "-C=2", "-e", "kjv", "-C=1"},

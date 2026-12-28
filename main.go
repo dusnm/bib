@@ -8,12 +8,30 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 
 	"golang.org/x/term"
 
 	"github.com/dusnm/bib/cli"
 	"github.com/dusnm/bib/data"
 )
+
+// version is set at build time by the release workflow:
+// go build -ldflags "-X main.version=v1.0.0". Without it, the module version
+// from go install is used.
+var version = ""
+
+func buildVersion() string {
+	if version != "" {
+		return version
+	}
+
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+		return info.Main.Version
+	}
+
+	return "(devel)"
+}
 
 // executable returns the absolute path of the real binary, following the
 // links -link makes, or "" if it cannot be found.
@@ -37,6 +55,7 @@ func main() {
 		Stderr:         os.Stderr,
 		Getenv:         os.Getenv,
 		Data:           data.FS,
+		Version:        buildVersion(),
 		Name:           os.Args[0],
 		Executable:     executable(),
 		StdinTerminal:  term.IsTerminal(int(os.Stdin.Fd())),

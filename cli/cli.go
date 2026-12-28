@@ -45,6 +45,9 @@ type Env struct {
 	// Data holds manifest.json, aliases.json and the editions.
 	Data fs.FS
 
+	// Version is what -version prints.
+	Version string
+
 	// Name is the name the program was run as (os.Args[0]). Run as the code
 	// of an edition, such as nta, that edition is the default.
 	Name string
@@ -76,6 +79,7 @@ type options struct {
 	listBooks    bool
 	licenses     bool
 	show         string
+	version      bool
 	link         bool
 	unlink       bool
 	explicitE    bool // -e was given, not just defaulted
@@ -138,6 +142,9 @@ func Run(args []string, env Env) int {
 		}
 
 		return a.unlink(dir)
+	case a.opts.version:
+		fmt.Fprintf(a.env.Stdout, "bib %s\n", a.env.Version)
+		return ExitOK
 	case a.opts.show != "":
 		return a.showFile(a.opts.show)
 	case a.opts.listEditions:
@@ -198,6 +205,7 @@ func (a *app) parseFlags(args []string) (refs []string, status int, ok bool) {
 	fl.BoolVar(&a.opts.listBooks, "l", false, "list the books of the selected editions")
 	fl.BoolVar(&a.opts.licenses, "licenses", false, "show the licence and attribution of every edition")
 	fl.StringVar(&a.opts.show, "show", "", "print an embedded `file`, e.g. licenses/CC-BY-SA-4.0.txt")
+	fl.BoolVar(&a.opts.version, "version", false, "print the version and exit")
 	fl.BoolVar(&a.opts.link, "link", false, "create a command for each edition, e.g. nta, in the directory given\nafter the flags, else the first of $XDG_BIN_HOME, $XDG_DATA_HOME/../bin\nand ~/.local/bin; with -e, only for the editions given")
 	fl.BoolVar(&a.opts.unlink, "unlink", false, "remove the edition commands -link made, from the same directory;\nwith -e, only those of the editions given")
 
