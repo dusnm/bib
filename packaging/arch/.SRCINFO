@@ -1,0 +1,17 @@
+pkgbase = bib
+	pkgdesc = Read, search and compare verse-numbered texts (KJV, BSB, NSP, Daničić–Karadžić, NT Apocrypha) from the terminal
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/dusnm/bib
+	install = bib.install
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	license = CC-BY-SA-4.0
+	license = Unlicense
+	makedepends = go
+	depends = glibc
+	source = bib-1.0.0.tar.gz::https://github.com/dusnm/bib/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 2031887f4aab84e35d612fd46be88a7be2f7403ee5ca53081d48839f49a29a74
+
+pkgname = bib

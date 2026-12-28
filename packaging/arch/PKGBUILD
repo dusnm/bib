@@ -1,0 +1,51 @@
+# Maintainer: Dušan Mitrović <dusan@dusanmitrovic.rs>
+
+pkgname=bib
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Read, search and compare verse-numbered texts (KJV, BSB, NSP, Daničić–Karadžić, NT Apocrypha) from the terminal'
+arch=('x86_64' 'aarch64')
+url='https://github.com/dusnm/bib'
+license=('AGPL-3.0-only' 'CC-BY-SA-4.0' 'Unlicense')
+depends=('glibc')
+makedepends=('go')
+install=bib.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('2031887f4aab84e35d612fd46be88a7be2f7403ee5ca53081d48839f49a29a74')
+
+# Only /usr/bin/bib is installed. The edition commands (kjv, nsp, dk, ...) are
+# made per user with "bib -link" in ~/.local/bin, so this package conflicts
+# with no package that ships /usr/bin/kjv, /usr/bin/nsp or /usr/bin/dk.
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export GOPATH="$srcdir/gopath"
+  go mod download -modcacherw
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export GOPATH="$srcdir/gopath"
+  export CGO_CPPFLAGS="$CPPFLAGS"
+  export CGO_CFLAGS="$CFLAGS"
+  export CGO_CXXFLAGS="$CXXFLAGS"
+  export CGO_LDFLAGS="$LDFLAGS"
+  export GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
+  go build -ldflags "-linkmode=external -X main.version=v$pkgver" -o bib .
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export GOPATH="$srcdir/gopath"
+  export GOFLAGS='-trimpath -mod=readonly -modcacherw'
+  go test ./...
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 bib "$pkgdir/usr/bin/bib"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/texts" data/licenses/*
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/sources" data/sources/*
+}
