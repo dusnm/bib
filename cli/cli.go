@@ -45,6 +45,14 @@ type Env struct {
 	// Data holds manifest.json, aliases.json and the editions.
 	Data fs.FS
 
+	// Name is the name the program was run as (os.Args[0]). Run as the code
+	// of an edition, such as nta, that edition is the default.
+	Name string
+
+	// Executable is the absolute path of the running binary, which -link
+	// points the edition commands at.
+	Executable string
+
 	// StdinTerminal and StdoutTerminal say whether stdin and stdout are
 	// terminals. Width and Height are stdout's size, when it is one.
 	StdinTerminal  bool
@@ -68,6 +76,9 @@ type options struct {
 	listBooks    bool
 	licenses     bool
 	show         string
+	link         bool
+	unlink       bool
+	explicitE    bool // -e was given, not just defaulted
 }
 
 // app is one run of the command line.
@@ -99,6 +110,10 @@ in the edition's language or by a traditional name: Gen, Post, 1. Mojsijeva.
 Separate references with ";". With no reference, bib reads references from
 an interactive prompt, or from stdin when it is not a terminal.
 
+bib -link [dir] makes a command for each edition, so that "nta GosJud 1-2"
+reads the nta edition; bib -unlink [dir] removes them. The directory defaults
+to the first of $XDG_BIN_HOME, $XDG_DATA_HOME/../bin and ~/.local/bin.
+
 Flags:
 `
 
@@ -112,6 +127,17 @@ func Run(args []string, env Env) int {
 	}
 
 	switch {
+	case a.opts.link, a.opts.unlink:
+		dir, err := a.commandDir(refs)
+		if err != nil {
+			return a.fail(err)
+		}
+
+		if a.opts.link {
+			return a.link(dir)
+		}
+
+		return a.unlink(dir)
 	case a.opts.show != "":
 		return a.showFile(a.opts.show)
 	case a.opts.listEditions:
@@ -138,14 +164,25 @@ func Run(args []string, env Env) int {
 }
 
 func (a *app) parseFlags(args []string) (refs []string, status int, ok bool) {
-	fl := flag.NewFlagSet("bib", flag.ContinueOnError)
+	named := a.programEdition()
+	program := "bib"
+	if named != "" {
+		program = named
+	}
+
+	fl := flag.NewFlagSet(program, flag.ContinueOnError)
 	fl.SetOutput(a.env.Stderr)
 	fl.Usage = func() {
-		fmt.Fprint(fl.Output(), usage)
+		fmt.Fprint(fl.Output(), strings.Replace(usage, "Usage: bib", "Usage: "+program, 1))
 		fl.PrintDefaults()
 	}
 
-	def := a.env.Getenv("BIB_EDITION")
+	// The edition: -e, else the name bib was run as, else $BIB_EDITION,
+	// else kjv.
+	def := named
+	if def == "" {
+		def = a.env.Getenv("BIB_EDITION")
+	}
 
 	if def == "" {
 		def = DefaultEdition
@@ -161,6 +198,8 @@ func (a *app) parseFlags(args []string) (refs []string, status int, ok bool) {
 	fl.BoolVar(&a.opts.listBooks, "l", false, "list the books of the selected editions")
 	fl.BoolVar(&a.opts.licenses, "licenses", false, "show the licence and attribution of every edition")
 	fl.StringVar(&a.opts.show, "show", "", "print an embedded `file`, e.g. licenses/CC-BY-SA-4.0.txt")
+	fl.BoolVar(&a.opts.link, "link", false, "create a command for each edition, e.g. nta, in the directory given\nafter the flags, else the first of $XDG_BIN_HOME, $XDG_DATA_HOME/../bin\nand ~/.local/bin; with -e, only for the editions given")
+	fl.BoolVar(&a.opts.unlink, "unlink", false, "remove the edition commands -link made, from the same directory;\nwith -e, only those of the editions given")
 
 	if err := fl.Parse(attachedCounts(args)); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -174,6 +213,12 @@ func (a *app) parseFlags(args []string) (refs []string, status int, ok bool) {
 		fmt.Fprintln(a.env.Stderr, "bib: context must not be negative")
 		return nil, ExitUsage, false
 	}
+
+	fl.Visit(func(f *flag.Flag) {
+		if f.Name == "e" {
+			a.opts.explicitE = true
+		}
+	})
 
 	a.opts.after = max(a.opts.after, *context)
 	a.opts.before = max(a.opts.before, *context)

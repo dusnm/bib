@@ -7,12 +7,28 @@ import (
 	"errors"
 	"io"
 	"os"
+	"path/filepath"
 
 	"golang.org/x/term"
 
 	"github.com/dusnm/bib/cli"
 	"github.com/dusnm/bib/data"
 )
+
+// executable returns the absolute path of the real binary, following the
+// links -link makes, or "" if it cannot be found.
+func executable() string {
+	path, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+
+	if resolved, err := filepath.EvalSymlinks(path); err == nil {
+		return resolved
+	}
+
+	return path
+}
 
 func main() {
 	env := cli.Env{
@@ -21,6 +37,8 @@ func main() {
 		Stderr:         os.Stderr,
 		Getenv:         os.Getenv,
 		Data:           data.FS,
+		Name:           os.Args[0],
+		Executable:     executable(),
 		StdinTerminal:  term.IsTerminal(int(os.Stdin.Fd())),
 		StdoutTerminal: term.IsTerminal(int(os.Stdout.Fd())),
 	}
