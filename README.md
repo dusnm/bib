@@ -252,3 +252,25 @@ Push a tag such as `v1.0.0`. The
 [release workflow](.github/workflows/release.yml) runs the tests, builds
 binaries for Linux, macOS and Windows on amd64 and arm64, and publishes them
 with checksums as a GitHub release. `bib -version` prints the tag.
+
+The Arch Linux package lives in [`packaging/arch`](packaging/arch) and is
+published to the AUR from this repository:
+
+```bash
+task aur:build     # set the PKGBUILD to the newest tag, update .SRCINFO, build
+task aur:publish   # aur:build, commit packaging/arch, push it to the AUR
+```
+
+Both follow the newest `v*` tag, which must already be pushed to GitHub;
+`TAG=v1.0.0` picks another. A new release resets `pkgrel` to 1; for a
+packaging-only change, bump `pkgrel` by hand and publish. Publishing needs the
+AUR remote once:
+
+```bash
+git remote add aur ssh://aur@aur.archlinux.org/bib.git
+```
+
+[`packaging/aur-push.sh`](packaging/aur-push.sh) pushes the history of
+`packaging/arch` alone, with `PKGBUILD` and `.SRCINFO` at the root, as signed
+commits. Change the package only here, never in a clone of the AUR
+repository, or the two histories diverge.

@@ -6,6 +6,10 @@ vars:
   PKGS: '{{.PKGS | default "./..."}}'
   REPORTS_DIR: reports
   BUILD_DIR: build
+  AUR_DIR: packaging/arch
+  # The release the Arch package is for: the newest v* tag, or TAG=v1.2.3.
+  TAG:
+    sh: '[ -n "${TAG:-}" ] && echo "$TAG" || git tag --list "v*" --sort=-v:refname | head -n1'
 
 tasks:
   setup:
@@ -48,3 +52,52 @@ tasks:
       - go tool cover -func={{.REPORTS_DIR}}/coverage.out | tail -1
       - go tool cover -html={{.REPORTS_DIR}}/coverage.out -o {{.REPORTS_DIR}}/coverage.html
       - echo "HTML report at {{.REPORTS_DIR}}/coverage.html"
+
+  aur:build:
+    desc: 'Update the Arch package to the newest tag (or TAG=vX.Y.Z) and build it'
+    preconditions:
+      - sh: '[ -n "{{.TAG}}" ]'
+        msg: 'No v* tag to package'
+      - sh: 'git ls-remote --exit-code --tags origin refs/tags/{{.TAG}} >/dev/null'
+        msg: '{{.TAG}} is not pushed to origin; push it so GitHub has its source archive'
+    env:
+      BUILDDIR: '{{.ROOT_DIR}}/{{.BUILD_DIR}}/aur'
+      PKGDEST: '{{.ROOT_DIR}}/{{.BUILD_DIR}}/aur'
+      SRCDEST: '{{.ROOT_DIR}}/{{.BUILD_DIR}}/aur/sources'
+    dir: '{{.AUR_DIR}}'
+    cmds:
+      - mkdir -p "$SRCDEST"
+      # A new release starts again at pkgrel 1; the same release keeps its
+      # pkgrel, so bump that by hand for packaging-only changes.
+      - |
+        version={{trimPrefix "v" .TAG}}
+        if ! grep -qx "pkgver=$version" PKGBUILD; then
+          sed -i -e "s/^pkgver=.*/pkgver=$version/" -e "s/^pkgrel=.*/pkgrel=1/" PKGBUILD
+        fi
+      - updpkgsums
+      - makepkg --printsrcinfo > .SRCINFO
+      - makepkg --force --cleanbuild --noconfirm
+      - echo "Built the package for {{.TAG}} in {{.BUILD_DIR}}/aur"
+
+  aur:publish:
+    desc: 'Build the Arch package, commit it and push packaging/arch to the AUR'
+    preconditions:
+      - sh: 'git remote get-url aur >/dev/null 2>&1'
+        msg: 'No aur remote: git remote add aur ssh://aur@aur.archlinux.org/bib.git'
+    cmds:
+      - task: aur:build
+      - |
+        version={{trimPrefix "v" .TAG}}
+        if [ -n "$(git status --porcelain -- {{.AUR_DIR}})" ]; then
+          if git ls-files --error-unmatch {{.AUR_DIR}}/PKGBUILD >/dev/null 2>&1; then
+            msg="Update the Arch package to $version."
+          else
+            msg="Add the Arch package for $version."
+          fi
+          git add -- {{.AUR_DIR}}
+          git commit -S -m "$msg" -- {{.AUR_DIR}}
+        fi
+      # The AUR repository is the history of packaging/arch alone, with
+      # PKGBUILD and .SRCINFO at its root, on master.
+      - packaging/aur-push.sh aur
+      - echo "Published {{.TAG}} to the AUR; push main to origin to keep GitHub in step"
