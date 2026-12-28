@@ -1,0 +1,11 @@
+# Build output (task build) and reports (task test:cover)
+build/
+reports/
+
+# Binary from a plain `go build` in the repository root
+/bib
+
+# Test binaries and profiles (go test -c, -cpuprofile, -coverprofile)
+*.test
+*.prof
+*.out
